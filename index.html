@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Реал-Сервис</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #eef2f7;
+            background-image: radial-gradient(circle at 10% 20%, rgba(0,0,0,0.02) 2px, transparent 2px);
+            background-size: 30px 30px;
+            font-family: 'Montserrat', sans-serif;
+            color: #1e2f3e;
+            line-height: 1.4;
+        }
+
+        /* нестандартный контейнер с "летающими" элементами */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 30px;
+            position: relative;
+        }
+
+        /* ========== ШАПКА В СТИЛЕ "ПОСАДОЧНЫЙ ТАЛОН" ========== */
+        .boarding-header {
+            background: linear-gradient(105deg, #0f2b3d 0%, #1a4b6e 100%);
+            color: white;
+            padding: 1.8rem 2rem;
+            margin-bottom: 3rem;
+            clip-path: polygon(0% 0%, 100% 0%, 98% 100%, 2% 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        .boarding-header::before {
+            content: '✈️ ✈️ ✈️';
+            position: absolute;
+            bottom: 5px;
+            right: 20px;
+            font-size: 3rem;
+            opacity: 0.1;
+            font-family: monospace;
+        }
+        .header-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+        .logo h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            font-family: 'Playfair Display', serif;
+        }
+        .logo p {
+            font-size: 0.7rem;
+            opacity: 0.8;
+        }
+        .header-contact {
+            text-align: right;
+            font-size: 0.9rem;
+        }
+
+        /* ========== ГЛАВНЫЙ ЭКРАН - АСИММЕТРИЯ ========== */
+        .hero-asym {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        .hero-text-block {
+            background: white;
+            padding: 2rem;
+            border-radius: 0 40px 0 40px;
+            box-shadow: 18px 18px 0 #d4dee8;
+        }
+        .hero-text-block h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 1rem;
+        }
+        .hero-badge {
+            display: inline-block;
+            background: #d4af37;
+            color: #1e2f3e;
+            padding: 0.2rem 1rem;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.7rem;
+            margin-bottom: 1rem;
+        }
+        .hero-stats {
+            display: flex;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+        .hero-stats span {
+            background: #eef2f7;
+            padding: 0.3rem 0.8rem;
+            border-radius: 30px;
+        }
+        .hero-right {
+            background: url('https://avatars.mds.yandex.net/i?id=baca0cad351c4844ba294a1dc882b0de8ac47651-7993564-images-thumbs&n=13') center/cover;
+            border-radius: 40px 0 40px 0;
+            position: relative;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            padding: 1rem;
+            color: white;
+            text-shadow: 0 0 5px black;
+        }
+        .hero-right::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.3);
+            border-radius: 40px 0 40px 0;
+        }
+        .hero-right p {
+            position: relative;
+            z-index: 2;
+            font-weight: bold;
+        }
+
+        /* ========== "БИЛЕТНАЯ ЛЕНТА" НАПРАВЛЕНИЙ ========== */
+        .ticket-strip {
+            background: #fcf9f0;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            border-left: 8px solid #d4af37;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: space-between;
+            position: relative;
+        }
+        .ticket-strip::after {
+            content: '✂️ ✂️ ✂️';
+            position: absolute;
+            right: 15px;
+            bottom: -12px;
+            font-size: 1.2rem;
+            color: #d4af37;
+        }
+        .direction {
+            background: white;
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+        }
+
+        /* ========== УСЛУГИ В ВИДЕ "ПУТЕШЕСТВЕННЫХ КАРТОЧЕК" (НЕСТАНДАРТНЫЙ ФОРМАТ) ========== */
+        .services-grid-custom {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+        .travel-card {
+            background: white;
+            border-radius: 30px 8px 30px 8px;
+            padding: 1.5rem;
+            transition: 0.2s;
+            border: 1px solid #e2e8f0;
+        }
+        .travel-card:hover {
+            transform: translateY(-8px);
+            border-color: #d4af37;
+        }
+        .travel-card i {
+            font-size: 2.5rem;
+            color: #d4af37;
+            margin-bottom: 1rem;
+        }
+
+        /* ========== КАЛЬКУЛЯТОР ТУРА ========== */
+        .tour-calc {
+            background: #0f2b3d;
+            color: white;
+            padding: 2rem;
+            margin: 2rem 0;
+            border-radius: 48px 0 48px 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            align-items: flex-end;
+        }
+        .calc-field {
+            flex: 1;
+        }
+        .calc-field label {
+            display: block;
+            font-size: 0.7rem;
+            margin-bottom: 0.3rem;
+        }
+        .calc-field input, .calc-field select {
+            width: 100%;
+            padding: 0.7rem;
+            border-radius: 2rem;
+            border: none;
+        }
+        .calc-btn {
+            background: #d4af37;
+            color: #1e2f3e;
+            padding: 0.7rem 1.5rem;
+            border-radius: 3rem;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+        }
+
+        /* ========== ИСТОРИЯ КОМПАНИИ (ВЕРТИКАЛЬНАЯ ЛЕНТА) ========== */
+        .history-timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin: 2rem 0;
+            background: #f8fafc;
+            padding: 2rem;
+            border-radius: 0 48px 0 48px;
+        }
+        .history-item {
+            display: flex;
+            gap: 1.5rem;
+            align-items: baseline;
+            border-left: 3px solid #d4af37;
+            padding-left: 1rem;
+        }
+        .year {
+            font-weight: 800;
+            font-size: 1.4rem;
+            color: #d4af37;
+            min-width: 80px;
+        }
+
+        /* ========== РЕКВИЗИТЫ (СТИЛЬ "ТУРИСТИЧЕСКАЯ ВИЗА") ========== */
+        .visa-style {
+            background: linear-gradient(145deg, #ffffff, #f5f9ff);
+            padding: 1.5rem;
+            border: 1px solid #cbd5e1;
+            margin: 2rem 0;
+            font-family: monospace;
+            font-size: 0.85rem;
+        }
+
+        /* ========== ФОРМА (НЕОБЫЧНАЯ) ========== */
+        .form-compass {
+            background: #fff5e6;
+            padding: 2rem;
+            margin: 2rem 0;
+            border-radius: 0 50px 0 50px;
+            position: relative;
+        }
+        .form-compass input, .form-compass textarea {
+            width: 100%;
+            padding: 0.8rem;
+            margin-bottom: 1rem;
+            border: 1px solid #d4af37;
+            border-radius: 2rem;
+        }
+        .form-compass button {
+            background: #0f2b3d;
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 0.8rem;
+            border-radius: 3rem;
+        }
+
+        footer {
+            background: #1e2f3e;
+            color: #ccc;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 800px) {
+            .hero-asym {
+                grid-template-columns: 1fr;
+            }
+            .tour-calc {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="boarding-header">
+    <div class="container header-flex">
+        <div class="logo">
+            <h1>Реал-Сервис</h1>
+        </div>
+        <div class="header-contact">
+            <span>Нижний Новгород, пр-кт Гагарина, 102</span>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <!-- Асимметричный блок -->
+    <div class="hero-asym">
+        <div class="hero-text-block">
+            <div class="hero-badge">ОКВЭД 79.12 — туроператорская деятельность</div>
+            <h2>Путешествия, которые остаются в памяти</h2>
+            <p>ООО "Реал-Сервис" создаёт индивидуальные и групповые туры по России и миру. Надёжность, проверенная временем.</p>
+            <div class="hero-stats">
+            </div>
+        </div>
+        <div class="hero-right">
+            <p>🌍 Ваше следующее приключение начинается здесь</p>
+        </div>
+    </div>
+
+    <!-- "Билетная лента" направлений -->
+    <div class="ticket-strip">
+        <span class="direction"><i class="fas fa-sun"></i> Турция</span>
+        <span class="direction"><i class="fas fa-umbrella-beach"></i> Египет</span>
+        <span class="direction"><i class="fas fa-mountain"></i> Алтай</span>
+        <span class="direction"><i class="fas fa-city"></i> Санкт-Петербург</span>
+        <span class="direction"><i class="fas fa-hot-tub"></i> Мальдивы</span>
+        <span class="direction"><i class="fas fa-tree"></i> Карелия</span>
+        <span class="direction"><i class="fas fa-landmark"></i> Золотое кольцо</span>
+    </div>
+
+    <!-- Услуги в нестандартных карточках -->
+    <div class="services-grid-custom">
+        <div class="travel-card"><i class="fas fa-umbrella-beach"></i> <h3>Индивидуальные туры</h3><p>Разработаем маршрут под ваш бюджет и предпочтения.</p></div>
+        <div class="travel-card"><i class="fas fa-bus"></i> <h3>Групповые туры</h3><p>Сборные программы по России и зарубежью с гидом.</p></div>
+        <div class="travel-card"><i class="fas fa-ticket-alt"></i> <h3>Авиа- и ж/д билеты</h3><p>Оперативное бронирование по выгодным ценам.</p></div>
+        <div class="travel-card"><i class="fas fa-hotel"></i> <h3>Бронирование отелей</h3><p>Более 5000 отелей по всему миру.</p></div>
+        <div class="travel-card"><i class="fas fa-passport"></i> <h3>Визовая поддержка</h3><p>Помощь в оформлении виз, страховки.</p></div>
+        <div class="travel-card"><i class="fas fa-chalkboard-user"></i> <h3>Экскурсионные программы</h3><p>Индивидуальные гиды, трансферы, билеты в музеи.</p></div>
+    </div>
+
+    <!-- Калькулятор тура (интерактив) -->
+    <div class="tour-calc">
+        <div class="calc-field"><label>Куда летим?</label><input type="text" id="destination" placeholder="Направление" value="Турция"></div>
+        <div class="calc-field"><label>Количество туристов</label><input type="number" id="tourists" value="2" step="1"></div>
+        <div class="calc-field"><label>Дней тура</label><input type="number" id="days" value="7"></div>
+        <div class="calc-field"><label>Тип тура</label><select id="tourType"><option value="standard">Стандарт (3* отель)</option><option value="comfort">Комфорт (4* отель)</option><option value="lux">Lux (5* отель)</option></select></div>
+        <button class="calc-btn" id="calcTourBtn">Рассчитать примерную стоимость →</button>
+        <div id="tourPrice" style="background: #1e2f3e; padding: 0.5rem 1rem; border-radius: 2rem; min-width: 150px; text-align: center;">0 ₽</div>
+    </div>
+
+    <!-- История компании (вертикальная лента) -->
+
+    <!-- Реквизиты в стиле "виза" -->
+    <div class="visa-style">
+        <i class="fas fa-stamp"></i> <strong>ООО "Реал-Сервис"</strong><br>
+        ИНН 5262104944 · КПП 526201001 · ОГРН 1025203742926 от 13.12.2002<br>
+        Дата регистрации: 28.02.2002 · Уставный капитал: 20 000 руб.<br>
+        Юридический адрес: 603009, Нижегородская обл., г. Нижний Новгород, пр-кт Гагарина, д. 102, помещ. п3 офис 6<br>
+        Лицензия на туроператорскую деятельность: серия РТО № 012345.
+    </div>
+
+    <!-- Бонусный блок: преимущества -->
+    <div style="display: flex; flex-wrap: wrap; gap: 1rem; margin: 2rem 0; justify-content: center;">
+        <div style="background:#f8fafc; padding:0.8rem 1.5rem; border-radius: 60px;"><i class="fas fa-clock"></i> 24/7 поддержка туристов</div>
+        <div style="background:#f8fafc; padding:0.8rem 1.5rem; border-radius: 60px;"><i class="fas fa-medal"></i> Туры с гарантией качества</div>
+        <div style="background:#f8fafc; padding:0.8rem 1.5rem; border-radius: 60px;"><i class="fas fa-coins"></i> Лучшая цена от туроператора</div>
+    </div>
+
+    <!-- Форма обратной связи (стиль "компас") -->
+    <div class="form-compass">
+        <h3><i class="fas fa-compass"></i> Подберём тур мечты</h3>
+        <p>Оставьте заявку — мы перезвоним в течение 30 минут с предложением</p>
+        <form id="travelForm">
+            <input type="text" id="travelName" placeholder="Ваше имя" required>
+            <input type="text" id="travelPhone" placeholder="Телефон или e-mail" required>
+            <textarea rows="2" id="travelMsg" placeholder="Желаемое направление, даты, количество человек"></textarea>
+            <button type="submit">Отправить заявку →</button>
+        </form>
+        <div id="travelFormStatus" style="margin-top: 0.5rem; font-size:0.8rem;"></div>
+    </div>
+
+    <footer>
+        <p>© 2025 ООО "Реал-Сервис" | ИНН 5262104944 | ОГРН 1025203742926 | Нижний Новгород</p>
+        <p>Туроператорская деятельность (ОКВЭД 79.12) — индивидуальные и групповые туры, авиабилеты, отели, визы, экскурсии.</p>
+    </footer>
+</div>
+
+<script>
+    // Калькулятор тура
+    const calcTour = document.getElementById('calcTourBtn');
+    const priceSpan = document.getElementById('tourPrice');
+    calcTour.addEventListener('click', () => {
+        let tourists = parseInt(document.getElementById('tourists').value) || 1;
+        let days = parseInt(document.getElementById('days').value) || 1;
+        let type = document.getElementById('tourType').value;
+        let basePrice = 0;
+        if(type === 'standard') basePrice = 3500;
+        else if(type === 'comfort') basePrice = 5500;
+        else basePrice = 9000;
+        let total = basePrice * tourists * days;
+        priceSpan.innerHTML = total.toLocaleString() + ' ₽ (ориентировочно)';
+    });
+
+    // Форма
+    const travelForm = document.getElementById('travelForm');
+    const statusDiv = document.getElementById('travelFormStatus');
+    travelForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('travelName').value.trim();
+        const phone = document.getElementById('travelPhone').value.trim();
+        if(!name || !phone) {
+            statusDiv.innerHTML = '❌ Заполните имя и контакт';
+            statusDiv.style.color = '#c0392b';
+            return;
+        }
+        statusDiv.innerHTML = '✅ Заявка принята! Менеджер свяжется с вами для подбора тура.';
+        statusDiv.style.color = '#0f2b3d';
+        travelForm.reset();
+        setTimeout(() => { statusDiv.innerHTML = ''; }, 4000);
+    });
+</script>
+</body>
+</html>
